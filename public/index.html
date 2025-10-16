@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Z-5 X AI Chat">
+    <meta name="theme-color" content="#ffffff">
+    <title>Z-5 X AI</title>
+    <link rel="icon" href="/icon.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="bg-white m-0 p-0">
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black bg-opacity-[70%] z-[90] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <div class="fixed top-0 left-0 h-full w-60 bg-white z-[100] transition-transform duration-300 transform -translate-x-full rounded-r-2xl" id="sidebar">
+        <div class="flex flex-col h-full">
+            <div class="p-5 px-6">
+                <button id="closeSidebar" class="pt-2 flex items-center justify-center min-h-[24px] min-w-[24px]">
+                    <span class="material-icons text-gray-500 text-base leading-none">close</span>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto pb-5 px-6">
+                <div class="space-y-2">
+                    <button id="newChatBtn" class="flex items-center py-[12px] px-4 gap-2 bg-white border border-gray-200 text-xs text-gray-700 hover:bg-gray-100 w-full mb-2 rounded-xl transition">
+                        <span class="material-icons text-base leading-none">add</span>
+                        New Chat
+                    </button>
+                </div>
+                <p class="text-xs font-medium my-5">Your Chats</p>
+                <div id="chatHistory" class="space-y-2">
+                </div>
+            </div>
+            
+            <div class="p-4 px-6 border-t border-gray-300">
+                <div class="space-y-2">
+                    <a href="https://whatsapp.com/channel/0029VbANq6v0VycMue9vPs3u" target="_blank">
+                        <button class="flex items-center py-[12px] px-4 bg-white border border-gray-200 text-xs text-gray-700 hover:bg-gray-100 w-full mb-2 rounded-xl transition">
+                            More Info
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <header class="fixed top-0 left-0 right-0 bg-gradient-to-b from-white via-white to-transparent z-50">
+        <div class="flex items-center justify-center px-5 py-9 relative">
+            <button id="toggleSidebar" class="absolute left-5 p-2 hover:bg-gray-100 rounded-xl">
+                <span class="material-icons text-gray-600">notes</span>
+            </button>
+            
+            <div class="absolute right-5 flex items-center gap-2">  
+                <button id="clearChatButton" class="p-2 hover:bg-gray-100 rounded-xl hidden">
+                    <span class="material-icons text-gray-600">open_in_new</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <main class="pt-16 transition-all duration-300" id="mainContent">
+        <div id="chatContainer" class="max-w-3xl mx-auto px-4 py-4 pt-2 pb-[150px] min-h-[calc(100vh-180px)] flex flex-col gap-2">
+            <div id="initialState" class="fixed inset-0 flex flex-col justify-center items-center text-center px-12 pb-20">
+                <h1 class="text-2xl font-medium border-b border-black pb-2">Hi! What's Going On?</h1>
+            </div>
+        </div>
+    </main>
+    
+    <div id="chatArea" class="fixed bottom-0 left-0 right-0">
+        <div class="max-w-3xl mx-auto p-6 bg-white pt-0">
+            <form id="chatForm" class="relative">
+                <div class="bg-white border border-gray-300 p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-sm font-medium text-gray-700">Z-5 X Model</div>
+                    </div>
+                    <textarea
+                        id="messageInput"
+                        placeholder="Ask Z-5 X"
+                        class="w-full border-none focus:outline-none text-gray-700 placeholder-gray-500 min-h-[30px] max-h-[100px] text-[15px] resize-none"
+                        rows="1"
+                    ></textarea>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 flex justify-start">
+                            <button type="button" id="attachButton" class="py-2 text-gray-400 rounded-full">
+                                <span class="material-icons">add</span>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center gap-2">
+                            <button type="submit" id="sendButton" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 text-gray-600 transition">
+                                <span class="material-icons">keyboard_arrow_up</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="codeModal" class="fixed inset-0 bg-black bg-opacity-80 z-[999] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300 ease-out">
+        <div class="fixed inset-x-0 bottom-0 bg-white rounded-t-2xl transform translate-y-full transition-transform duration-300" id="codeModalContent">
+            <div class="p-4 border-b border-gray-200 flex items-end justify-end">
+                <div class="flex gap-2">
+                    <button id="copyModalCode" class="flex-shrink-0 bg-gray-100 text-gray-700 py-2 px-4 rounded-xl hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 text-sm">
+                        <span class="material-icons text-base">content_copy</span>
+                    </button>
+                    <button id="downloadModalCode" class="flex-shrink-0 bg-gray-100 text-gray-700 py-2 px-4 rounded-xl hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 text-sm">
+                        <span class="material-icons text-base">download</span>
+                    </button>
+                    <button id="closeCodeModal" class="flex-shrink-0 bg-gray-100 text-gray-700 py-2 px-4 rounded-xl hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 text-sm">
+                        <span class="material-icons text-gray-500">close</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-4 max-h-[70vh] overflow-y-auto">
+                <pre class="bg-gray-50 border border-gray-200 rounded-xl overflow-hidden">
+                    <code id="modalCodeContent" class="block px-4 text-sm leading-relaxed overflow-x-auto"></code>
+                </pre>
+            </div>
+        </div>
+    </div>
+    
+    <input type="file" id="fileInput" class="hidden" accept="image/*">
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uuid@8.3.2/dist/umd/uuidv4.min.js"></script>
+    <script src="/script.js"></script>
+</body>
+</html>
